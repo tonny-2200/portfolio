@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanmay Thombare | AI Engineer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #04070f;
+      --surface: #090e1a;
+      --surface2: #0d1526;
+      --border: rgba(99, 179, 237, 0.12);
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --accent3: #34d399;
+      --text: #e2eaf7;
+      --muted: #7a90b8;
+      --glow: rgba(56, 189, 248, 0.15);
+      --glow2: rgba(129, 140, 248, 0.12);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ─────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(4, 7, 15, 0.7);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.1em;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 1.05em;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* ── HERO ──────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+
+    .orb1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
+      top: -80px;
+      right: -100px;
+      animation: drift1 14s ease-in-out infinite alternate;
+    }
+
+    .orb2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.12) 0%, transparent 70%);
+      bottom: -60px;
+      left: -80px;
+      animation: drift2 17s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      to {
+        transform: translate(40px, 60px) scale(1.1);
+      }
+    }
+
+    @keyframes drift2 {
+      to {
+        transform: translate(-30px, -50px) scale(1.08);
+      }
+    }
+
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95em;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s ease forwards;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s ease forwards;
+    }
+
+    .hero-name .line2 {
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.4em;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 580px;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s ease forwards;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s ease forwards;
+    }
+
+    .hero-tag {
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.05);
+      font-size: 0.95em;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s ease forwards;
+    }
+
+    .btn-primary {
+      padding: 12px 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #04070f;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.05em;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 32px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-secondary {
+      padding: 12px 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1.05em;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── SHARED SECTION STYLES ─────────────────────────── */
+    section {
+      padding: 100px 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.9em;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 40px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+    }
+
+    /* ── ABOUT ─────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .about-text {
+      grid-column: 1 / -1;
+      font-size: 1.35em;
+      color: var(--muted);
+      line-height: 1.85;
+      font-weight: 300;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 36px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .about-text strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── RESEARCH ──────────────────────────────────────── */
+    .research-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .research-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .research-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 40px rgba(56, 189, 248, 0.08);
+    }
+
+    .research-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      color: var(--accent3);
+      font-size: 0.85em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .research-badge::before {
+      content: '●';
+      font-size: 0.6em;
+    }
+
+    .research-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3em;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .research-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .research-meta span {
+      font-size: 0.95em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .research-meta span svg {
+      opacity: 0.6;
+    }
+
+    .research-card p {
+      color: var(--muted);
+      font-size: 1.15em;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .research-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 1.0em;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 8px 20px;
+      border-radius: 8px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .research-link:hover {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .research-link svg {
+      transition: transform 0.2s;
+    }
+
+    .research-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ── PATENT ────────────────────────────────────────── */
+    .patent-card {
+      background: var(--surface);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 16px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      background: linear-gradient(135deg, #090e1a 0%, #0f1520 100%);
+    }
+
+    .patent-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .patent-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(251, 191, 36, 0.4);
+      box-shadow: 0 12px 40px rgba(251, 191, 36, 0.07);
+    }
+
+    .patent-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fbbf24;
+      font-size: 0.85em;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .patent-badge::before {
+      content: '⚙';
+      font-size: 0.9em;
+    }
+
+    .patent-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5em;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .patent-card p {
+      color: var(--muted);
+      font-size: 1.15em;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .patent-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .patent-tech-tag {
+      font-size: 0.9em;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    /* ── AI APPLICATIONS ───────────────────────────────── */
+    .ai-app-card {
+      background: var(--surface);
+      border: 1px solid rgba(129, 140, 248, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .ai-app-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .ai-app-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(129, 140, 248, 0.4);
+      box-shadow: 0 16px 40px rgba(129, 140, 248, 0.08);
+    }
+
+    .ai-app-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15em;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .ai-app-card p {
+      color: var(--muted);
+      font-size: 1.15em;
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    /* ── PROJECTS ──────────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(99, 179, 237, 0.25);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card:hover::after {
+      opacity: 1;
+    }
+
+    .project-icon {
+      font-size: 1.8em;
+      margin-bottom: 14px;
+    }
+
+    .project-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08em;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 1.15em;
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tech-tag {
+      font-size: 0.85em;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--accent2);
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.2);
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-size: 0.95em;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover {
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    /* ── SKILLS ────────────────────────────────────────── */
+    .skills-bg {
+      background: linear-gradient(135deg, rgba(9, 14, 26, 0.9) 0%, rgba(13, 21, 38, 0.95) 100%);
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 0 80px rgba(56, 189, 248, 0.03);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .skill-category {
+      background: rgba(4, 7, 15, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 16px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.03);
+    }
+
+    .skill-category h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25em;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-category h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.08);
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05em;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.2s;
+      cursor: default;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .skill-pill:hover {
+      border-color: #38bdf8;
+      color: #fff;
+      background: rgba(56, 189, 248, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+    }
+
+    .skill-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .skill-pill.green {
+      border-color: rgba(52, 211, 153, 0.3);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .skill-pill.green:hover {
+      border-color: #34d399;
+      background: rgba(52, 211, 153, 0.2);
+      box-shadow: 0 4px 12px rgba(52, 211, 153, 0.15);
+    }
+
+    .skill-pill.green .dot {
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .skill-pill.purple {
+      border-color: rgba(129, 140, 248, 0.3);
+      background: rgba(129, 140, 248, 0.08);
+    }
+
+    .skill-pill.purple:hover {
+      border-color: #818cf8;
+      background: rgba(129, 140, 248, 0.2);
+      box-shadow: 0 4px 12px rgba(129, 140, 248, 0.15);
+    }
+
+    .skill-pill.purple .dot {
+      background: #818cf8;
+      box-shadow: 0 0 8px #818cf8;
+    }
+
+    /* ── CONTACT ───────────────────────────────────────── */
+    .contact-section {
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+      padding: 100px 48px;
+    }
+
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-email {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25em;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-block;
+      margin: 24px 0 40px;
+      padding: 14px 32px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-email:hover {
+      background: rgba(56, 189, 248, 0.08);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+      text-decoration: none;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1.0em;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.05);
+      text-decoration: none;
+    }
+
+    /* ── FOOTER ────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 24px 48px;
+      color: var(--muted);
+      font-size: 1.0em;
+    }
+
+    /* ── DIVIDER ───────────────────────────────────────── */
+    .full-bleed {
+      max-width: 100%;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .full-bleed>* {
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 48px;
+    }
+
+    /* ── SCROLL INDICATOR ──────────────────────────────── */
+    .scroll-line {
+      position: absolute;
+      bottom: 40px;
+      left: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9em;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 2;
+      animation: fadeUp 1s 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    .scroll-line::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--muted));
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      #hero {
+        padding: 100px 24px 60px;
+      }
+
+      section {
+        padding: 72px 24px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-section {
+        padding: 72px 24px;
+      }
+
+      .scroll-line {
+        left: 24px;
+      }
+    }
+
+    /* ── SECTION WRAPPER ───────────────────────────────── */
+    .section-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 100px 48px;
+    }
+
+    @media (max-width: 768px) {
+      .section-wrapper {
+        padding: 72px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">TT</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#patent">Invention</a>
+      <a href="#ai-apps">AI Apps</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">AI Engineer · Pune, India</div>
+      <h1 class="hero-name">
+        Tanmay<br>
+        <span class="line2">Thombare</span>
+      </h1>
+      <p class="hero-subtitle">
+        Building intelligent systems at the intersection of computer vision, LLM orchestration, and generative AI
+        turning complex problems into creative, production-ready solutions.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Computer Vision</span>
+        <span class="hero-tag">LLM Orchestration</span>
+        <span class="hero-tag">RAG Systems</span>
+        <span class="hero-tag">Fine-Tuning</span>
+        <span class="hero-tag">Gen AI</span>
+        <span class="hero-tag">Published Researcher</span>
+        <span class="hero-tag">Inventor · Patent Pending</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#research" class="btn-secondary">Research</a>
+      </div>
+    </div>
+    <div class="scroll-line">Scroll</div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="section-wrapper">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Turning challenges into<br>intelligent solutions</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        Hey, I'm Tanmay deeply passionate about AI and tech, constantly exploring how machines can <strong>learn,
+          understand and interact</strong> with the world — whether through vision, speech or language. I focus on
+        solving real-world problems using machine learning, computer vision and natural language processing. Eager to
+        learn new tools and technologies, I thrive on turning complex challenges into creative, scalable solutions and
+        I'm looking for opportunities to contribute, grow and help teams build <strong>intelligent systems</strong> that
+        matter.
+      </div>
+    </div>
+  </div>
+
+  <!-- RESEARCH -->
+  <div id="research" class="section-wrapper" style="padding-top: 0;">
+    <div class="section-label">Research</div>
+    <h2 class="section-title">Published Work</h2>
+
+    <div class="research-card">
+      <div class="research-badge">Peer Reviewed · Published</div>
+      <h3>THE INVESTIGATION OF HEAT SINK AND FINS USING CFD FOR PVT PANELS.</h3>
+      <div class="research-meta">
+        <span>
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+          2024
+        </span>
+        <span>
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+          </svg>
+          9th Thermal &amp; Fluids Engineering Conference (TFEC 2024)
+        </span>
+        <span>
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20" />
+          </svg>
+          ASTFE Digital Library
+        </span>
+      </div>
+      <p>
+        Investigated the impact of varying fin heights (20-60mm) and air velocities (1-7m/s) on Photovoltaic Thermal
+        (PVT) panel performance using 3D Computational Fluid Dynamics (CFD) simulations in Ansys Fluent. Demonstrated
+        that 40mm fin heights at lower air velocities are optimal for effective heat dissipation and presented
+        correlations for Reynolds, Nusselt, and Stanton numbers.
+      </p>
+      <a href="https://www.dl.astfe.org/conferences/tfec2024,5a6564d16be76611,207f040c72f5ad4d.html" target="_blank"
+        class="research-link">
+        View in ASTFE Digital Library
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- PATENT -->
+  <div id="patent" class="section-wrapper" style="padding-top: 0;">
+    <div class="section-label">Invention</div>
+    <h2 class="section-title">Patent in Progress</h2>
+
+    <div class="patent-card">
+      <div class="patent-badge">Patent Pending</div>
+      <h3> TruScribe – AI-Assisted Writing System for Blind Students</h3>
+      <p>
+        TruScribe is an original invention an AI-powered assistive writing system designed to help blind students write
+        independently during exams and daily tasks. It integrates speech recognition, text-to-speech feedback, and a
+        GRBL-based writing mechanism to convert spoken words into physical handwriting. The system provides real-time
+        audio cues, intelligent line management, and page handling to ensure a smooth and continuous writing experience
+        without any visual assistance.
+      </p>
+      <div class="patent-tech">
+        <span class="patent-tech-tag">Python</span>
+        <span class="patent-tech-tag">Speech Recognition</span>
+        <span class="patent-tech-tag">Text-to-Speech</span>
+        <span class="patent-tech-tag">GRBL</span>
+        <span class="patent-tech-tag">Embedded Systems</span>
+        <span class="patent-tech-tag">Assistive Technology</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI APPLICATIONS -->
+  <div id="ai-apps" class="section-wrapper" style="padding-top: 0;">
+    <div class="section-label">AI Applications</div>
+    <h2 class="section-title">Deployed AI Products</h2>
+
+    <div class="projects-grid" style="grid-template-columns: 1fr;">
+      <div class="ai-app-card" style="padding: 48px;">
+        <div class="project-icon" style="font-size: 2.5em; margin-bottom: 20px;"></div>
+        <h3 style="font-size: 1.6em; margin-bottom: 16px;">ClarityCouncil – Multi-Perspective AI Decision System</h3>
+        <p style="font-size: 1.15em; max-width: 800px; margin-bottom: 32px;">A platform that helps users think better by
+          providing multiple AI perspectives inspired by philosophical frameworks (Stoic, Jungian, Nietzschean). Modular
+          RESTful backend orchestrating multiple LLM agents with structured memory and context retention.</p>
+        <div class="project-tech" style="gap: 10px; margin-bottom: 36px;">
+          <span class="tech-tag" style="font-size: 0.85em; padding: 6px 14px;">LangChain</span>
+          <span class="tech-tag" style="font-size: 0.85em; padding: 6px 14px;">LLM Orchestration</span>
+          <span class="tech-tag" style="font-size: 0.85em; padding: 6px 14px;">FastAPI</span>
+          <span class="tech-tag" style="font-size: 0.85em; padding: 6px 14px;">RAG</span>
+        </div>
+        <div>
+          <a href="https://www.claritycouncil.in/" target="_blank" class="project-link"
+            style="font-size: 1.05em; padding: 12px 24px; background: rgba(56,189,248,0.1); border-radius: 8px; border: 1px solid rgba(56,189,248,0.4);">
+            Visit Website →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div id="projects" class="section-wrapper" style="padding-top: 0;">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Things I've built</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">⚡</div>
+        <h3>Circuitry.ai – AI Tutor for Circuit Diagrams</h3>
+        <p>An Open Source AI-powered web app that explains electronic circuit diagrams like a tutor. YOLOv8 model
+          detects
+          components, OpenCV maps wires, and LLaMA 3 generates natural-language explanations turning static circuit
+          images into interactive learning experiences.</p>
+        <div class="project-tech">
+          <span class="tech-tag">YOLOv8</span>
+          <span class="tech-tag">OpenCV</span>
+          <span class="tech-tag">LLaMA 3</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">Roboflow</span>
+        </div>
+        <a href="https://github.com/tonny-2200/circuitry" target="_blank" class="project-link">
+          View on GitHub →
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">📰</div>
+        <h3>Uberblick – AI News Summarizer</h3>
+        <p>A Python-based news summarization web app using Scrapy to scrape daily news and a custom LLM-based summarizer
+          for concise summaries. Automated daily pipeline overwrites data and pushes to GitHub. Dynamic, category-based
+          responsive frontend.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Scrapy</span>
+          <span class="tech-tag">LLM</span>
+          <span class="tech-tag">CI/CD</span>
+          <span class="tech-tag">Git</span>
+        </div>
+        <a href="https://tonny-2200.github.io/uberblick/" target="_blank" class="project-link">
+          View Project →
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🧮</div>
+        <h3>Math Listener – Speech-Driven Math Assistant</h3>
+        <p>A speech-driven math assistant using Whisper for speech-to-text. Recognizes spoken math expressions and
+          converts them into readable equations via a custom text-to-equation parser. Flask web interface with support
+          for powers, modulo, permutation, and integration.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Whisper</span>
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">NLP</span>
+        </div>
+        <a href="https://github.com/tonny-2200/Math_Listener" target="_blank" class="project-link">
+          View on GitHub →
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🔢</div>
+        <h3>Digit Recognition – CNN with Interactive UI</h3>
+        <p>Recreated a research paper's CNN-based digit recognition model on MNIST, experimenting with activation
+          functions and learning rates. Deployed via Flask with a Drawing Game UI users draw digits on a canvas and
+          receive real-time predictions.</p>
+        <div class="project-tech">
+          <span class="tech-tag">PyTorch</span>
+          <span class="tech-tag">CNN</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">OpenCV</span>
+        </div>
+        <a href="https://github.com/tonny-2200/digit_recog_web" target="_blank" class="project-link">
+          View on GitHub →
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="skills" class="skills-bg">
+    <div class="section-wrapper">
+      <div class="section-label">Skills &amp; Tools</div>
+      <h2 class="section-title">Tech Stack</h2>
+
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>AI / ML Frameworks</h3>
+          <div class="skill-pills">
+            <div class="skill-pill cyan"><span class="dot"></span>PyTorch</div>
+            <div class="skill-pill cyan"><span class="dot"></span>TensorFlow</div>
+            <div class="skill-pill cyan"><span class="dot"></span>LangChain</div>
+            <div class="skill-pill cyan"><span class="dot"></span>LangGraph</div>
+            <div class="skill-pill cyan"><span class="dot"></span>OpenCV</div>
+            <div class="skill-pill cyan"><span class="dot"></span>Scikit-Learn</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>LLM &amp; Gen AI</h3>
+          <div class="skill-pills">
+            <div class="skill-pill green"><span class="dot"></span>LLM Orchestration</div>
+            <div class="skill-pill green"><span class="dot"></span>RAG Systems</div>
+            <div class="skill-pill green"><span class="dot"></span>Fine-Tuning</div>
+            <div class="skill-pill green"><span class="dot"></span>Prompt Engineering</div>
+            <div class="skill-pill green"><span class="dot"></span>AI Agents</div>
+            <div class="skill-pill green"><span class="dot"></span>Vector DBs</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>Backend &amp; APIs</h3>
+          <div class="skill-pills">
+            <div class="skill-pill purple"><span class="dot"></span>Python</div>
+            <div class="skill-pill purple"><span class="dot"></span>FastAPI</div>
+            <div class="skill-pill purple"><span class="dot"></span>Flask</div>
+            <div class="skill-pill purple"><span class="dot"></span>RESTful APIs</div>
+            <div class="skill-pill purple"><span class="dot"></span>PostgreSQL</div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3>DevOps &amp; Cloud</h3>
+          <div class="skill-pills">
+            <div class="skill-pill purple"><span class="dot"></span>Docker</div>
+            <div class="skill-pill purple"><span class="dot"></span>CI/CD</div>
+            <div class="skill-pill purple"><span class="dot"></span>Git</div>
+            <div class="skill-pill purple"><span class="dot"></span>GCP</div>
+            <div class="skill-pill purple"><span class="dot"></span>GitHub Actions</div>
+          </div>
+        </div>
+
+        <div class="skill-category" style="grid-column: 1 / -1;">
+          <h3>Data &amp; Web Scraping</h3>
+          <div class="skill-pills">
+            <div class="skill-pill cyan"><span class="dot"></span>Scrapy</div>
+            <div class="skill-pill cyan"><span class="dot"></span>Beautiful Soup</div>
+            <div class="skill-pill cyan"><span class="dot"></span>Pandas</div>
+            <div class="skill-pill cyan"><span class="dot"></span>NumPy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="contact-section">
+    <div class="contact-inner">
+      <div class="section-label" style="justify-content: center;">Contact</div>
+      <h2 class="section-title">Let's build something<br>intelligent together</h2>
+      <p style="color: var(--muted); font-size: 0.95em; line-height: 1.7; margin-bottom: 8px;">
+        Open to full-time roles, collaborations, and interesting problems in AI engineering.
+      </p>
+      <a href="mailto:tanmaythombare2200@gmail.com" class="contact-email">
+        tanmaythombare2200@gmail.com
+      </a>
+      <div class="social-links">
+        <a href="https://github.com/tonny-2200" target="_blank" class="social-link">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/tanmaythombare/" target="_blank" class="social-link">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 Tanmay Thombare. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>
